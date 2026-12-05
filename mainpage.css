@@ -16,9 +16,13 @@ body {
     min-height: 100vh;
 }
 
+.project01 img {
+    width: 600px;
+}
+
 .sidebar {
     width: 220px;
-    background: #1f2937; 
+    background: #1f2937;
     color: #fff;
     padding: 2rem 1.25rem;
     position: sticky;
@@ -58,7 +62,7 @@ body {
 main {
     flex: 1;
     padding: 3rem 2.5rem;
-    max-width: 900px;
+    max-width: 1200px;
 }
 
 section {
@@ -85,11 +89,29 @@ section p {
 
 .cert-grid img {
     width: 100%;
-    max-width: 200px;
+    max-width: 800px;
     height: auto;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     background: #e5e7eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-grid img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 1;
+}
+
+.cert-grid:has(img:hover) img:not(:hover) {
+    opacity: 0.5;
+}
+
+@media (max-width: 700px) {
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 500px) {
@@ -121,15 +143,7 @@ section p {
     main {
         padding: 2rem 1.25rem;
     }
-}
 
-@media (max-width: 700px) {
-    .cert-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
     .cert-grid {
         grid-template-columns: 1fr;
     }
